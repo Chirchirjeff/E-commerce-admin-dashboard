@@ -133,3 +133,31 @@ export function useProducts() {
     },
   });
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UTM Analytics
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface UtmRow { name: string; visits: number }
+
+export interface UtmSeriesDay { date: string; visits: number }
+
+export interface UtmAnalytics {
+  totalVisits: number
+  bySource: UtmRow[]
+  byMedium: UtmRow[]
+  byCampaign: UtmRow[]
+  byContent: UtmRow[]
+  byDevice: UtmRow[]
+  series: UtmSeriesDay[]
+}
+
+export function useUtmAnalytics(days: 7 | 14 | 30 | 60 | 90 = 30) {
+  return useQuery<UtmAnalytics>({
+    queryKey: ['analytics', 'utm', days],
+    queryFn: async () => {
+      const { data } = await apiClient.get(`/analytics/utm?days=${days}`);
+      return data;
+    },
+  });
+}

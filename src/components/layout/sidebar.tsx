@@ -28,6 +28,7 @@ import {
   UserCog,
   Tags,
   BookOpen,
+  Link2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -42,6 +43,7 @@ const ALL_MENU_ITEMS = [
   { label: 'Orders',         icon: ShoppingCart,    href: '/orders',       permission: 'can_view_orders'      },
   { label: 'Payouts',        icon: DollarSign,      href: '/payouts',      permission: 'can_view_reports'     },
   { label: 'Analytics',      icon: TrendingUp,      href: '/analytics',    permission: 'can_view_reports'     },
+  { label: 'UTM Tracking',   icon: Link2,           href: '/utm',          permission: 'can_view_reports'     },
   { label: 'Reviews',        icon: Star,            href: '/reviews',      permission: 'can_view_all'         },
   { label: 'Reports',        icon: ClipboardList,   href: '/reports',      permission: 'can_view_reports'     },
   { label: 'Email Dispatch', icon: Mail,            href: '/email',        permission: 'can_manage_settings'  },
