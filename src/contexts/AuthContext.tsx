@@ -16,7 +16,12 @@ interface AuthContextType {
   admin: Admin | null;
   permissions: string[];
   loading: boolean;
-  login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
+  login: (email: string, password: string) => Promise<{
+    success: boolean;
+    error?: string;
+    /** Seconds remaining on an account lockout (0 / undefined when none). */
+    retryAfterSeconds?: number;
+  }>;
   logout: () => void;
   hasPermission: (permission: string) => boolean;
   hasAnyPermission: (permissions: string[]) => boolean;
@@ -55,22 +60,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fetchProfile = useCallback(async () => {
     try {
-      console.log('📤 Fetching admin profile...');
       const response = await apiClient.get('/auth/admin/me');
-      console.log('📥 Profile response:', response.data);
-      
       setAdmin(response.data.admin);
       setPermissions(response.data.permissions || []);
-      
-      console.log('✅ Profile loaded successfully');
-      console.log('👤 Admin:', response.data.admin?.email);
-      console.log('🔑 Permissions count:', response.data.permissions?.length || 0);
-    } catch (error: any) {
-      console.error('❌ Failed to fetch profile:', error);
-      console.error('Response status:', error.response?.status);
-      console.error('Response data:', error.response?.data);
-      
-      // Clear invalid token
+    } catch {
+      // Clear invalid token — likely expired or revoked
       sessionStorage.removeItem('access_token');
       document.cookie = 'access_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax;';
       setAdmin(null);
@@ -83,71 +77,68 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Check if user is logged in on mount
   useEffect(() => {
     const token = sessionStorage.getItem('access_token');
-    console.log('🔐 AuthProvider mounted. Token:', token ? 'Found' : 'Not found');
-    
     if (token) {
       // Synchronize session cookie with sessionStorage on mount so middleware works on page refresh
-      // Session cookie (no max-age) is cleared automatically when the browser is closed
       document.cookie = `access_token=${token}; path=/; SameSite=Lax;`;
-      console.log('📤 Token found, fetching profile...');
       fetchProfile();
     } else {
-      console.log('🔐 No token found, setting loading to false');
       setLoading(false);
     }
   }, [fetchProfile]);
 
   const login = async (email: string, password: string) => {
     try {
-      console.log('📤 Attempting login with:', email);
-      
-      const response = await apiClient.post('/auth/admin/login', { 
-        email: email.trim().toLowerCase(), 
-        password 
+      const response = await apiClient.post('/auth/admin/login', {
+        email: email.trim().toLowerCase(),
+        password,
       });
-      
-      console.log('📥 Login response received');
-      console.log('📥 Status:', response.status);
-      
+
       const { access_token, admin, permissions } = response.data;
-      
-      console.log('📥 Access token:', access_token ? 'Received' : 'Missing');
-      console.log('📥 Admin:', admin?.email);
-      console.log('📥 Permissions count:', permissions?.length || 0);
-      
+
       if (!access_token) {
-        console.error('❌ No access_token in response');
-        return { 
-          success: false, 
-          error: 'Invalid server response' 
+        return {
+          success: false,
+          error: 'Invalid server response',
         };
       }
-      
+
       // Store token first
       sessionStorage.setItem('access_token', access_token);
-      
-      // Store token in a session cookie for Next.js middleware / server requests
-      // No max-age means the cookie is cleared when the browser is closed
+
+      // Session cookie for Next.js middleware / server requests.
       document.cookie = `access_token=${access_token}; path=/; SameSite=Lax;`;
-      
+
       // Update state
       setAdmin(admin);
       setPermissions(permissions || []);
       setLoading(false);
-      
-      console.log('✅ Login successful!');
-      console.log('👤 Admin set:', admin?.email);
-      console.log('🔑 Permissions set:', permissions?.length || 0);
-      
+
       return { success: true };
     } catch (error: any) {
-      console.error('💥 Login error:', error);
-      console.error('Response status:', error.response?.status);
-      console.error('Response data:', error.response?.data);
-      
-      return { 
-        success: false, 
-        error: error.response?.data?.message || 'Login failed. Please try again.' 
+      const data = error.response?.data;
+      // Backend attaches retryAfterSeconds when the account is locked out.
+      const retryAfterSeconds: number | undefined =
+        typeof data?.retryAfterSeconds === 'number' && data.retryAfterSeconds > 0
+          ? data.retryAfterSeconds
+          : undefined;
+
+      let message = data?.message || 'Login failed. Please try again.';
+
+      // Throttler rejections (429) carry Retry-After info differently.
+      if (error.response?.status === 429) {
+        const retryHeader = Number(error.response?.headers?.['retry-after']);
+        message = 'Too many attempts. Please wait before trying again.';
+        return {
+          success: false,
+          error: message,
+          retryAfterSeconds: retryHeader > 0 ? retryHeader : 60,
+        };
+      }
+
+      return {
+        success: false,
+        error: message,
+        ...(retryAfterSeconds ? { retryAfterSeconds } : {}),
       };
     }
   };
