@@ -1,5 +1,5 @@
 /**
- * Quza Email Service
+ * Quzaurban Email Service
  * ------------------
  * Server-side only. Renders a React Email template to HTML and dispatches it
  * through the backend's central Gmail SMTP transport. Import this module exclusively from API Route Handlers or
@@ -67,16 +67,16 @@ const TEMPLATE_REGISTRY: Record<TemplateType, TemplateDefinition<any>> = {
   passwordChanged: {
     component: PasswordChanged,
     subject: (p: PasswordChangedProps) =>
-      `[Quza] Your password was changed — ${p.recipientName}`,
+      `[Quzaurban] Your password was changed — ${p.recipientName}`,
   },
   orderTracking: {
     component: OrderTracking,
     subject: (p: OrderTrackingProps) =>
-      `[Quza] Order ${p.orderId} — ${p.statusLabel ?? p.orderStatus}`,
+      `[Quzaurban] Order ${p.orderId} — ${p.statusLabel ?? p.orderStatus}`,
   },
   welcomeUser: {
     component: WelcomeUser,
-    subject: (p: WelcomeUserProps) => `Welcome to Quza, ${p.recipientName}!`,
+    subject: (p: WelcomeUserProps) => `Welcome to Quzaurban, ${p.recipientName}!`,
   },
   kycStatus: {
     component: KycStatus,
@@ -86,7 +86,7 @@ const TEMPLATE_REGISTRY: Record<TemplateType, TemplateDefinition<any>> = {
         rejected: 'KYC Rejected',
         pending_more_info: 'Action Required: KYC Pending Info',
       };
-      return `[Quza] ${labels[p.outcome] ?? 'KYC Update'} — ${p.recipientName}`;
+      return `[Quzaurban] ${labels[p.outcome] ?? 'KYC Update'} — ${p.recipientName}`;
     },
   },
   payoutNotification: {
@@ -98,7 +98,7 @@ const TEMPLATE_REGISTRY: Record<TemplateType, TemplateDefinition<any>> = {
         completed: 'Payout Sent',
         failed: 'Payout Failed',
       };
-      return `[Quza] ${labels[p.status] ?? 'Payout Update'} — KES ${p.amount.toLocaleString('en-KE')}`;
+      return `[Quzaurban] ${labels[p.status] ?? 'Payout Update'} — KES ${p.amount.toLocaleString('en-KE')}`;
     },
   },
   vendorApproval: {
@@ -109,7 +109,7 @@ const TEMPLATE_REGISTRY: Record<TemplateType, TemplateDefinition<any>> = {
         rejected: 'Vendor Application Update',
         suspended: 'Important: Store Suspended',
       };
-      return `[Quza] ${labels[p.outcome] ?? 'Vendor Update'} — ${p.storeName}`;
+      return `[Quzaurban] ${labels[p.outcome] ?? 'Vendor Update'} — ${p.storeName}`;
     },
   },
 };
@@ -140,7 +140,7 @@ export interface SendEmailResult {
 }
 
 /**
- * Render a Quza email template and send it via Resend.
+ * Render a Quzaurban email template and send it via Resend.
  *
  * @example
  * const result = await sendEmail({
@@ -164,7 +164,7 @@ export async function sendEmail<T extends TemplateType>(
     html = await render(React.createElement(definition.component, props));
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    console.error(`[Quza Email] Template render failed (${type}):`, message);
+    console.error(`[Quzaurban Email] Template render failed (${type}):`, message);
     return { success: false, error: `Template render error: ${message}` };
   }
 
@@ -190,14 +190,14 @@ export async function sendEmail<T extends TemplateType>(
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
       const error = Array.isArray(payload.message) ? payload.message.join(', ') : payload.message;
-      console.error(`[Quza Email] SMTP API error (${type}):`, error ?? response.status);
+      console.error(`[Quzaurban Email] SMTP API error (${type}):`, error ?? response.status);
       return { success: false, error: error ?? 'Email delivery failed.' };
     }
 
     return { success: true, messageId: payload.messageId };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    console.error(`[Quza Email] Unexpected send error (${type}):`, message);
+    console.error(`[Quzaurban Email] Unexpected send error (${type}):`, message);
     return { success: false, error: message };
   }
 }

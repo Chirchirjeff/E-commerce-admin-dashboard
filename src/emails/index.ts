@@ -1,5 +1,5 @@
 /**
- * Central re-export for all Quza email templates and their prop types.
+ * Central re-export for all Quzaurban email templates and their prop types.
  * Import from here to keep consumer code clean.
  */
 

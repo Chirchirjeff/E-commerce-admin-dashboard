@@ -1,7 +1,7 @@
 /**
  * POST /api/email/send
  * --------------------
- * Authenticated route handler that renders and dispatches a Quza email.
+ * Authenticated route handler that renders and dispatches a Quzaurban email.
  * Only accessible to logged-in admins (token validated via the Authorization
  * header that Next.js middleware injects from the access_token cookie).
  *

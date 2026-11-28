@@ -42,7 +42,7 @@ const CONFIG: Record<
     bg: '#d1fae5',
     icon: '🎉',
     title: 'Your store is approved!',
-    body: 'Congratulations! Your vendor application has been reviewed and approved. Your store is now live on Quza and customers can start finding your products.',
+    body: 'Congratulations! Your vendor application has been reviewed and approved. Your store is now live on Quzaurban and customers can start finding your products.',
     ctaLabel: 'Go to Seller Dashboard',
     ctaUrl: () => `${brand.storefrontUrl}/vendor/dashboard`,
   },
@@ -164,7 +164,7 @@ export default function VendorApproval({
               margin: '0 0 8px',
             }}
           >
-            Note from Quza team
+            Note from Quzaurban team
           </Text>
           <Text
             style={{
@@ -328,6 +328,6 @@ VendorApproval.PreviewProps = {
   storeName: 'Organic Greens KE',
   outcome: 'approved',
   adminNote:
-    'All documents verified. Welcome to the Quza marketplace — feel free to start listing your products.',
+    'All documents verified. Welcome to the Quzaurban marketplace — feel free to start listing your products.',
   reviewedAt: new Date().toISOString(),
 } satisfies VendorApprovalProps;

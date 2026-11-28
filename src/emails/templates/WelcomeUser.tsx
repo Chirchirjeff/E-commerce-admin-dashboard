@@ -28,7 +28,7 @@ const ROLE_CONFIG: Record<
   { greeting: string; body: string; ctaLabel: string; highlights: string[] }
 > = {
   customer: {
-    greeting: 'Welcome to Quza!',
+    greeting: 'Welcome to Quzaurban!',
     body: "You're all set to start shopping Kenya's best marketplace. Discover thousands of products from verified vendors — all in one place.",
     ctaLabel: 'Start Shopping',
     highlights: [
@@ -39,7 +39,7 @@ const ROLE_CONFIG: Record<
     ],
   },
   vendor: {
-    greeting: 'Welcome to Quza Seller Hub!',
+    greeting: 'Welcome to Quzaurban Seller Hub!',
     body: "Your vendor account has been created. Complete your store profile, list your first product, and start reaching customers across Kenya.",
     ctaLabel: 'Set Up Your Store',
     highlights: [
@@ -50,7 +50,7 @@ const ROLE_CONFIG: Record<
     ],
   },
   admin: {
-    greeting: 'Welcome to the Quza Admin Panel!',
+    greeting: 'Welcome to the Quzaurban Admin Panel!',
     body: 'Your administrator account is ready. Use the dashboard to manage vendors, orders, KYC verifications, and platform settings.',
     ctaLabel: 'Open Dashboard',
     highlights: [
@@ -75,7 +75,7 @@ export default function WelcomeUser({
     (role === 'admin' ? brand.adminUrl : brand.storefrontUrl);
 
   return (
-    <BaseLayout preview={`Welcome to Quza, ${recipientName}!`}>
+    <BaseLayout preview={`Welcome to Quzaurban, ${recipientName}!`}>
       {/* Hero accent */}
       <Section
         style={{

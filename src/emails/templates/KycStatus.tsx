@@ -42,8 +42,8 @@ const OUTCOME_CONFIG: Record<
     title: 'KYC Verification Approved',
     body: (t) =>
       t === 'vendor'
-        ? 'Congratulations! Your vendor account has been fully verified. You can now list products and start selling on Quza.'
-        : 'Your identity has been verified. You now have full access to all Quza features.',
+        ? 'Congratulations! Your vendor account has been fully verified. You can now list products and start selling on Quzaurban.'
+        : 'Your identity has been verified. You now have full access to all Quzaurban features.',
     ctaLabel: 'Go to Dashboard',
   },
   rejected: {
@@ -86,7 +86,7 @@ export default function KycStatus({
       : `${brand.storefrontUrl}/account/kyc`);
 
   return (
-    <BaseLayout preview={`Quza KYC update — ${config.title}`}>
+    <BaseLayout preview={`Quzaurban KYC update — ${config.title}`}>
       {/* Status banner */}
       <Section
         style={{

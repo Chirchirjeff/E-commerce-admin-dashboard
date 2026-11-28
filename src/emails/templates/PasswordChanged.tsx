@@ -28,7 +28,7 @@ export default function PasswordChanged({
   });
 
   return (
-    <BaseLayout preview="Your Quza password was changed">
+    <BaseLayout preview="Your Quzaurban password was changed">
       {/* Alert banner */}
       <Section
         style={{
@@ -70,7 +70,7 @@ export default function PasswordChanged({
           margin: '0 0 20px',
         }}
       >
-        Your Quza account password was successfully changed. If you made this
+        Your Quzaurban account password was successfully changed. If you made this
         change, you can safely ignore this email.
       </Text>
 

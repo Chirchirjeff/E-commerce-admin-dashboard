@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Quza brand purple — neutrals carry a faint purple tint so the whole UI
+    /* Quzaurban brand purple — neutrals carry a faint purple tint so the whole UI
        reads as one family. Brand scale: 600 #7847e8 (light), 400 #ab8ffb (dark). */
     --background: 0 0% 100%;
     --foreground: 258 45% 9%;

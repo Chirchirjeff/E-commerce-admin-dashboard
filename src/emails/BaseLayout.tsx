@@ -22,7 +22,7 @@ interface BaseLayoutProps {
 }
 
 /**
- * Quza base email layout — wraps every template with a consistent
+ * Quzaurban base email layout — wraps every template with a consistent
  * branded header, outer container and footer.
  */
 export function BaseLayout({ preview, children }: BaseLayoutProps) {
@@ -68,7 +68,7 @@ export function BaseLayout({ preview, children }: BaseLayoutProps) {
                       src={brand.logoUrl}
                       width="120"
                       height="40"
-                      alt="Quza"
+                      alt="Quzaurban"
                       style={{ display: 'block' }}
                     />
                   ) : (
@@ -81,7 +81,7 @@ export function BaseLayout({ preview, children }: BaseLayoutProps) {
                         letterSpacing: '-0.5px',
                       }}
                     >
-                      Quza
+                      Quzaurban
                     </Text>
                   )}
                 </Column>
@@ -176,8 +176,8 @@ export function BaseLayout({ preview, children }: BaseLayoutProps) {
                   textAlign: 'center',
                 }}
               >
-                © {new Date().getFullYear()} Quza. All rights reserved. · You
-                received this because you have an account on Quza.
+                © {new Date().getFullYear()} Quzaurban. All rights reserved. · You
+                received this because you have an account on Quzaurban.
               </Text>
             </Section>
           </Container>
