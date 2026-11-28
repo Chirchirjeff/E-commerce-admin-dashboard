@@ -41,8 +41,19 @@ export const brand = {
   storefrontUrl: process.env.NEXT_PUBLIC_STOREFRONT_URL ?? 'https://quzaurban.com',
   /** Public URL of the admin dashboard */
   adminUrl: process.env.NEXT_PUBLIC_APP_URL ?? 'https://admin.quzaurban.com',
-  /** Optional logo URL — host in /public or a CDN */
-  logoUrl: process.env.NEXT_PUBLIC_LOGO_URL ?? '',
+  /**
+   * Logo URL used inside email templates.
+   * Falls back to the light-mode master PNG served from the admin's /public
+   * folder so the logo renders immediately in email clients that block SVGs.
+   * Override via NEXT_PUBLIC_LOGO_URL to point at a CDN in production.
+   */
+  logoUrl:
+    process.env.NEXT_PUBLIC_LOGO_URL ??
+    `${process.env.NEXT_PUBLIC_APP_URL ?? 'https://admin.quzaurban.com'}/brand/QU_logo_light_mode_black_wheels_master.png`,
+  /** Dark-mode variant — used when the email client supports prefers-color-scheme */
+  logoDarkUrl:
+    process.env.NEXT_PUBLIC_LOGO_DARK_URL ??
+    `${process.env.NEXT_PUBLIC_APP_URL ?? 'https://admin.quzaurban.com'}/brand/QU_logo_dark_mode_white_wheels_master.png`,
   /** Social / support */
   supportEmail: process.env.SUPPORT_EMAIL ?? 'support@quzaurban.com',
   twitterUrl: 'https://twitter.com/quzaurban',

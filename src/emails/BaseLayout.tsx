@@ -66,10 +66,10 @@ export function BaseLayout({ preview, children }: BaseLayoutProps) {
                   {brand.logoUrl ? (
                     <Img
                       src={brand.logoUrl}
-                      width="120"
-                      height="40"
+                      width="160"
+                      height="48"
                       alt="Quzaurban"
-                      style={{ display: 'block' }}
+                      style={{ display: 'block', maxWidth: '160px' }}
                     />
                   ) : (
                     <Text

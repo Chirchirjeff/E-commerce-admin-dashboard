@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNotifications } from '@/hooks/useNotifications';
+import Image from 'next/image';
 import {
   LayoutDashboard,
   Users,
@@ -205,11 +206,23 @@ export function Sidebar({ onMobileClose, desktopCollapsed, onDesktopCollapseTogg
 
       {/* ── Mobile top bar (close button) ── */}
       <div className="flex h-16 items-center justify-between border-b px-4 lg:hidden">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Store className="h-4 w-4" />
-          </div>
-          <span>AdminPanel</span>
+        <Link href="/" className="flex items-center" aria-label="Quzaurban Admin">
+          <Image
+            src="/brand/QU_navbar_light_mode_black_wheels_128w.png"
+            alt="Quzaurban"
+            width={110}
+            height={32}
+            className="block dark:hidden h-8 w-auto"
+            priority
+          />
+          <Image
+            src="/brand/QU_navbar_dark_mode_white_wheels_128w.png"
+            alt="Quzaurban"
+            width={110}
+            height={32}
+            className="hidden dark:block h-8 w-auto"
+            priority
+          />
         </Link>
         <Button variant="ghost" size="icon" onClick={onMobileClose}>
           <X className="h-5 w-5" />
@@ -219,18 +232,43 @@ export function Sidebar({ onMobileClose, desktopCollapsed, onDesktopCollapseTogg
       {/* ── Desktop top bar (logo + collapse toggle) ── */}
       <div className="hidden h-16 items-center justify-between border-b px-3 lg:flex">
         {!desktopCollapsed && (
-          <Link href="/" className="flex items-center gap-2 font-semibold overflow-hidden">
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Store className="h-4 w-4" />
-            </div>
-            <span className="truncate">AdminPanel</span>
+          <Link href="/" className="flex items-center overflow-hidden" aria-label="Quzaurban Admin">
+            <Image
+              src="/brand/QU_navbar_light_mode_black_wheels_128w.png"
+              alt="Quzaurban"
+              width={110}
+              height={32}
+              className="block dark:hidden h-8 w-auto flex-shrink-0"
+              priority
+            />
+            <Image
+              src="/brand/QU_navbar_dark_mode_white_wheels_128w.png"
+              alt="Quzaurban"
+              width={110}
+              height={32}
+              className="hidden dark:block h-8 w-auto flex-shrink-0"
+              priority
+            />
           </Link>
         )}
         {desktopCollapsed && (
           <div className="flex w-full justify-center">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Store className="h-4 w-4" />
-            </div>
+            <Image
+              src="/brand/QU_logo_light_mode.svg"
+              alt="Quzaurban"
+              width={28}
+              height={28}
+              className="block dark:hidden h-7 w-7"
+              priority
+            />
+            <Image
+              src="/brand/QU_logo_dark_mode.svg"
+              alt="Quzaurban"
+              width={28}
+              height={28}
+              className="hidden dark:block h-7 w-7"
+              priority
+            />
           </div>
         )}
         {/* Collapse toggle — desktop only */}
