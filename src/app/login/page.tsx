@@ -2,12 +2,14 @@
 
 import * as React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Loader2, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PasswordInput } from '@/components/ui/password-input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth, getDefaultRoute } from '@/contexts/AuthContext';
+import { useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
 /** Formats seconds as "4 min 30 sec" / "30 seconds" etc. */
@@ -20,7 +22,18 @@ function formatCountdown(secs: number): string {
 }
 
 export default function LoginPage() {
+  // useSearchParams() needs a Suspense boundary for static prerendering.
+  return (
+    <React.Suspense fallback={null}>
+      <LoginForm />
+    </React.Suspense>
+  );
+}
+
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const justReset = searchParams.get('reset') === '1';
   const { login, loading: authLoading, admin, permissions } = useAuth();
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState('');
@@ -139,6 +152,12 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
+            {justReset && !error && (
+              <div role="status" className="flex items-start gap-2 rounded-md bg-green-500/10 p-3 text-sm text-green-600 dark:text-green-400">
+                Password changed. Sign in with your new password.
+              </div>
+            )}
+
             <div className="space-y-2">
               <label htmlFor="email" className="text-sm font-medium">Email</label>
               <input
@@ -161,7 +180,15 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="password" className="text-sm font-medium">Password</label>
+              <div className="flex items-center justify-between">
+                <label htmlFor="password" className="text-sm font-medium">Password</label>
+                <Link
+                  href="/forgot-password"
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Forgot password?
+                </Link>
+              </div>
               <PasswordInput
                 id="password"
                 autoComplete="current-password"
@@ -171,9 +198,6 @@ export default function LoginPage() {
                 required
                 disabled={isLoading || isLocked}
               />
-              <p className="text-xs text-muted-foreground">
-                Forgot your password? Ask a super admin to reset it.
-              </p>
             </div>
 
             {/* ── Error / lockout banner ── */}
