@@ -21,6 +21,14 @@ interface AuthContextType {
     error?: string;
     /** Seconds remaining on an account lockout (0 / undefined when none). */
     retryAfterSeconds?: number;
+    /** When true, the caller must collect an OTP and call verifyOtp(). */
+    otpRequired?: boolean;
+    /** The email address the OTP was sent to (echoed back for the UI). */
+    otpEmail?: string;
+  }>;
+  verifyOtp: (email: string, code: string) => Promise<{
+    success: boolean;
+    error?: string;
   }>;
   logout: () => void;
   hasPermission: (permission: string) => boolean;
@@ -93,30 +101,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         password,
       });
 
-      const { access_token, admin, permissions } = response.data;
-
-      if (!access_token) {
+      // Step 1 response: { otpRequired: true, email }
+      // The JWT is not issued until the OTP is verified.
+      if (response.data?.otpRequired) {
         return {
-          success: false,
-          error: 'Invalid server response',
+          success: true,
+          otpRequired: true,
+          otpEmail: response.data.email as string,
         };
       }
 
-      // Store token first
-      sessionStorage.setItem('access_token', access_token);
-
-      // Session cookie for Next.js middleware / server requests.
-      document.cookie = `access_token=${access_token}; path=/; SameSite=Lax;`;
-
-      // Update state
-      setAdmin(admin);
-      setPermissions(permissions || []);
-      setLoading(false);
-
-      return { success: true };
+      // Shouldn't reach here with the new backend, but handle gracefully.
+      return { success: false, error: 'Unexpected server response' };
     } catch (error: any) {
       const data = error.response?.data;
-      // Backend attaches retryAfterSeconds when the account is locked out.
       const retryAfterSeconds: number | undefined =
         typeof data?.retryAfterSeconds === 'number' && data.retryAfterSeconds > 0
           ? data.retryAfterSeconds
@@ -124,7 +122,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       let message = data?.message || 'Login failed. Please try again.';
 
-      // Throttler rejections (429) carry Retry-After info differently.
       if (error.response?.status === 429) {
         const retryHeader = Number(error.response?.headers?.['retry-after']);
         message = 'Too many attempts. Please wait before trying again.';
@@ -140,6 +137,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         error: message,
         ...(retryAfterSeconds ? { retryAfterSeconds } : {}),
       };
+    }
+  };
+
+  const verifyOtp = async (email: string, code: string) => {
+    try {
+      const response = await apiClient.post('/auth/admin/login/verify', { email, code });
+
+      const { access_token, admin, permissions } = response.data;
+
+      if (!access_token) {
+        return { success: false, error: 'Invalid server response' };
+      }
+
+      sessionStorage.setItem('access_token', access_token);
+      document.cookie = `access_token=${access_token}; path=/; SameSite=Lax;`;
+
+      setAdmin(admin);
+      setPermissions(permissions || []);
+      setLoading(false);
+
+      return { success: true };
+    } catch (error: any) {
+      const data = error.response?.data;
+      const message = data?.message || 'The sign-in code is invalid or expired.';
+      return { success: false, error: message };
     }
   };
 
@@ -171,6 +193,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       permissions,
       loading,
       login,
+      verifyOtp,
       logout,
       hasPermission,
       hasAnyPermission,
