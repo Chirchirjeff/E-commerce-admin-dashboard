@@ -86,8 +86,11 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
-     * - public folder
+     * - static assets served from /public (logos, favicons, OG images).
+     *   Without this, an unauthenticated request for e.g.
+     *   /brand/QU_logo_light_mode.svg is redirected to /login and the
+     *   login page's own logo renders as a broken image.
      */
-    '/((?!_next/static|_next/image|favicon.ico|public).*)',
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 };
