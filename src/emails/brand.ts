@@ -6,12 +6,12 @@
 export const brand = {
   name: 'Quzaurban',
   tagline: 'Your Marketplace, Simplified',
-  /** Primary brand colour (Quzaurban purple, matching the apps) */
-  primary: '#6535cc',
+  /** Primary brand colour (Quzaurban orange, from the logo) */
+  primary: '#cf540a',
   /** Lighter variant for hover states, accents */
-  primaryLight: '#ab8ffb',
+  primaryLight: '#fda13f',
   /** Dark background for the header band */
-  headerBg: '#1a1033',
+  headerBg: '#1f1f23',
   /** Foreground text on dark header */
   headerFg: '#f8fafc',
   /** Body background */

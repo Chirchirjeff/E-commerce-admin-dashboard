@@ -42,7 +42,7 @@ export function Header({ onMenuClick, className }: HeaderProps) {
 
   const getRoleColor = (role: string) => {
     switch (role) {
-      case 'Super Admin':     return 'bg-purple-500/10 text-purple-500';
+      case 'Super Admin':     return 'bg-primary/10 text-primary';
       case 'Compliance HOD':  return 'bg-blue-500/10 text-blue-500';
       case 'KYC Officer':     return 'bg-green-500/10 text-green-500';
       case 'Support Admin':   return 'bg-orange-500/10 text-orange-500';

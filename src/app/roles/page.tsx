@@ -29,7 +29,7 @@ interface Role {
 }
 
 const systemRoleColors: Record<string, string> = {
-  'Super Admin': 'text-purple-500',
+  'Super Admin': 'text-primary',
   'Compliance HOD': 'text-blue-500',
   'KYC Officer': 'text-green-500',
   'Support Admin': 'text-orange-500',
@@ -204,7 +204,7 @@ export default function RolesPage() {
                       </div>
                       <span className={`text-xs px-2 py-1 rounded-full ${
                         role.isSystem 
-                          ? 'bg-purple-500/10 text-purple-500' 
+                          ? 'bg-primary/10 text-primary' 
                           : 'bg-blue-500/10 text-blue-500'
                       }`}>
                         {role.isSystem ? 'System' : 'Custom'}

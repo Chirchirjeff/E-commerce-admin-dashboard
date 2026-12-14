@@ -174,7 +174,7 @@ export default function DashboardPage() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-4">
-              <div className="rounded-lg bg-purple-500/10 p-3 text-purple-500">
+              <div className="rounded-lg bg-primary/10 p-3 text-primary">
                 <TrendingUp className="h-5 w-5" />
               </div>
               <div>

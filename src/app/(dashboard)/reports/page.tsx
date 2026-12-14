@@ -45,7 +45,7 @@ const typeIcons: Record<string, JSX.Element> = {
 
 const typeColors: Record<string, string> = {
   'Revenue': 'bg-blue-500/10 p-3 text-blue-500',
-  'Vendors': 'bg-purple-500/10 p-3 text-purple-500',
+  'Vendors': 'bg-primary/10 p-3 text-primary',
   'Products': 'bg-green-500/10 p-3 text-green-500',
   'Customers': 'bg-yellow-500/10 p-3 text-yellow-500',
 }
@@ -215,7 +215,7 @@ export default function ReportsPage() {
           <Card>
             <CardContent className="p-4">
               <div className="flex items-center gap-4">
-                <div className="rounded-lg bg-purple-500/10 p-3 text-purple-500">
+                <div className="rounded-lg bg-primary/10 p-3 text-primary">
                   <Users className="h-5 w-5" />
                 </div>
                 <div>

@@ -13,7 +13,7 @@ import { triggerWelcomeEmail } from '@/lib/emailTriggers';
 import { apiClient } from '@/lib/api-client';
 
 const roleColors: Record<string, string> = {
-  'Super Admin': 'bg-purple-500/10 text-purple-700',
+  'Super Admin': 'bg-primary/10 text-primary',
   'Compliance HOD': 'bg-blue-500/10 text-blue-700',
   'KYC Officer': 'bg-green-500/10 text-green-700',
   'Support Admin': 'bg-orange-500/10 text-orange-700',
@@ -243,7 +243,7 @@ export default function AdminUsersPage() {
               <Card>
                 <CardContent className="p-4">
                   <div className="flex items-center gap-4">
-                    <div className="rounded-lg bg-purple-500/10 p-3 text-purple-500">
+                    <div className="rounded-lg bg-primary/10 p-3 text-primary">
                       <Mail className="h-5 w-5" />
                     </div>
                     <div>
