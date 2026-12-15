@@ -28,7 +28,7 @@ import {
   Mail,
   UserCog,
   Tags,
-  BookOpen,
+  BookOpen, Scale,
   Link2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -59,6 +59,7 @@ const ALL_MENU_ITEMS = [
   // Platform data management
   { label: 'GPC Taxonomy',   icon: Tags,            href: '/taxonomy',     permission: 'can_manage_marketplace_categories' },
   { label: 'System Docs',    icon: BookOpen,        href: '/system-docs',  permission: 'can_manage_settings'  },
+  { label: 'Legal & Policies', icon: Scale,         href: '/legal',        permission: 'can_view_dashboard'   },
 ];
 
 // ---------------------------------------------------------------------------
@@ -196,10 +197,10 @@ export function Sidebar({ onMobileClose, desktopCollapsed, onDesktopCollapseTogg
     !item.permission || permissions.includes(item.permission)
   );
 
-  const mainItems     = visible.filter(i => !i.href.includes('/kyc/') && !i.href.includes('/roles') && !i.href.includes('/admins') && i.href !== '/taxonomy' && i.href !== '/system-docs');
+  const mainItems     = visible.filter(i => !i.href.includes('/kyc/') && !i.href.includes('/roles') && !i.href.includes('/admins') && i.href !== '/taxonomy' && i.href !== '/system-docs' && i.href !== '/legal');
   const kycItems      = visible.filter(i => i.href.includes('/kyc/'));
   const adminItems    = visible.filter(i => i.href.includes('/roles') || i.href.includes('/admins'));
-  const platformItems = visible.filter(i => i.href === '/taxonomy' || i.href === '/system-docs');
+  const platformItems = visible.filter(i => i.href === '/taxonomy' || i.href === '/system-docs' || i.href === '/legal');
 
   return (
     <div className="flex h-full flex-col">
